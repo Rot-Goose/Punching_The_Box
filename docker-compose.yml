@@ -1,0 +1,56 @@
+services:
+   repte_1:
+      build: ./Repte_1
+      container_name: PTB-Repte_1
+      ports:
+         - "8080:80"
+      restart: always
+   repte_2:
+      build: ./Repte_2
+      container_name: PTB-Repte_2
+      ports:
+         - "8081:5000"
+      restart: always
+   repte_3:
+      build: ./Repte_3
+      container_name: PTB-Repte_3
+      ports: 
+         - "2222:22"
+      restart: always
+   repte_4_server:
+      image: nginx:alpine
+      container_name: PTB-Repte_4_Server
+      networks:
+         - PTB_4
+      restart: always
+   repte_4_traffic:
+      image: curlimages/curl:latest
+      container_name: PTB-Repte_4_Traffic
+      depends_on:
+         - repte_4_server
+      networks:
+         - PTB_4
+      command: |
+         sh -c "sleep 3 && i=1 && while true; do curl -s http://repte_4_server/ > /dev/null; if [ $((i % 6)) -eq 0 ]; then curl -s -H 'X-Session-Token: flag:b4s364_n0_3s_x1fr4tg3_c4mp10=' http://repte_4_server/ > /dev/null; fi; i=$((i + 1)); sleep 3; done"
+      restart: always
+   repte_4_sniffer:
+       image: nicolaka/netshoot
+       container_name: PTB-Repte_4_Sniffer
+       depends_on:
+         - repte_4_traffic
+       network_mode: "service:repte_4_traffic"
+       cap_add:
+         - NET_RAW
+         - NET_ADMIN
+       volumes:
+         - ./Repte_4/captures:/captures
+       command: tcpdump -i eth0 -c 150 -w /captures/captura.pcapng
+       restart: always
+   repte_5:
+      build: ./Repte_5
+      container_name: PTB-Repte_5
+      ports: 
+         - "8082:5001"
+networks:
+  PTB_4:
+    driver: bridge
