@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnòstics de xarxa</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Diagnòstics de xarxa</h1>
+    <form method="get" action="/diagnostics/ping">
+        <label for="host">Host a comprovar:</label>
+        <input type="text" name="host" id="host" value="127.0.0.1">
+        <button type="submit">Fer ping</button>
+    </form>
+    <p><a href="/">Tornar</a></p>
+</body>
+</html>

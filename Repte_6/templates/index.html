@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>UOC Inc - Portal Intern</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-    <h1>Benvingut al Portal Intern de l'UOC</h1>
-    <p>Accés restringit al personal autoritzat.</p>
-    <img src="/static/logo.png" alt="CTF Logo" width="200">
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}UOCTube - Portal Intern{% endblock %}
+{% block content %}
+  <h1>UOCTube - Portal Intern</h1>
+  <p>Accés restringit al personal autoritzat.</p>
+  <p><a href="/login">Login</a></p>
+{% endblock %}

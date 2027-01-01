@@ -1,0 +1,3 @@
+$admin_user = "adminUOC";
+$admin_pass = "UOC2026_AdMiN!";
+

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Missatge de benvinguda{% endblock %}
+{% block content %}
+  <h1>Missatge de benvinguda</h1>
+  <form method="get">
+    <label for="name">Nom</label>
+    <input name="name" id="name" value="{{ name }}">
+    <button type="submit">Enviar</button>
+  </form>
+  <div>{{ rendered|safe }}</div>
+  <p><a href="/admin">Tornar</a></p>
+{% endblock %}
